@@ -1,0 +1,6 @@
+{
+  "appId": "org.ecclesia.cms",
+  "appName": "Ecclesia",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}

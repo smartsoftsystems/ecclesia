@@ -1,0 +1,23 @@
+{
+  "name": "ecclesia-desktop",
+  "version": "1.0.0",
+  "description": "Ecclesia church management - desktop app (offline-first)",
+  "main": "main.cjs",
+  "scripts": {
+    "build:web": "cd ../frontend && npm run build:desktop",
+    "start": "npm run build:web && electron .",
+    "dist": "npm run build:web && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "org.ecclesia.desktop",
+    "productName": "Ecclesia",
+    "files": ["main.cjs", "app/**/*"],
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg", "category": "public.app-category.productivity" },
+    "linux": { "target": "AppImage", "category": "Office" }
+  }
+}
