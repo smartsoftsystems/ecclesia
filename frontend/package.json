@@ -5,13 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "build:laravel": "VITE_BASE=/app/ vite build --outDir ../backend/public/app --emptyOutDir && mv ../backend/public/app/index.html ../backend/public/app/spa.html",
-    "build:desktop": "VITE_BASE=./ VITE_ROUTER=hash vite build --outDir ../desktop/app --emptyOutDir",
+    "build": "npm run help:build && vite build",
+    "build:laravel": "npm run help:build && VITE_BASE=/app/ vite build --outDir ../backend/public/app --emptyOutDir && mv ../backend/public/app/index.html ../backend/public/app/spa.html",
+    "build:desktop": "npm run help:build && VITE_BASE=./ VITE_ROUTER=hash vite build --outDir ../desktop/app --emptyOutDir",
     "build:mobile": "vite build && npx cap sync",
     "cap:android": "npx cap add android && npx cap sync android && npx cap open android",
     "cap:ios": "npx cap add ios && npx cap sync ios && npx cap open ios",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "help:build": "node scripts/build-help.cjs",
+    "help:capture": "node scripts/capture-guide.cjs && node scripts/record-demos.cjs"
   },
   "dependencies": {
     "@capacitor/core": "^8.6.3",

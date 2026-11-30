@@ -66,7 +66,7 @@ function print() { window.print() }
             <td class="hidden md:table-cell">{{ d.cats[t.category_id] || '' }}</td>
             <td class="text-right tabular-nums">{{ sign(t) > 0 ? money(t.amount) : '' }}</td><td class="text-right tabular-nums">{{ sign(t) < 0 ? money(t.amount) : '' }}</td>
             <td class="text-right tabular-nums">{{ money(t.balance) }}</td>
-            <td class="text-right print:hidden"><button v-if="canWrite && !t.contribution_id" class="btn-ghost btn-sm" @click="voidTxn(t)">Void</button></td>
+            <td class="text-right print:hidden"><button v-if="canWrite && !t.contribution_id && !t.transfer_id" class="btn-ghost btn-sm" @click="voidTxn(t)">Void</button></td>
           </tr>
           <tr class="bg-slate-50"><td>{{ date(period.to) }}</td><td colspan="4" class="font-semibold">Closing balance</td><td class="text-right font-semibold tabular-nums">{{ money(statement.closing) }}</td><td class="print:hidden" /></tr>
         </tbody>

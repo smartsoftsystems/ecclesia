@@ -86,9 +86,9 @@ async function del() {
       <div class="card p-5 text-sm">
         <h2 class="mb-3 font-semibold">Sacraments</h2>
         <ul class="space-y-2.5">
-          <li v-for="[name, when, where] in sacraments" :key="name" class="flex items-center justify-between">
-            <span class="flex items-center gap-2"><span :class="['h-2 w-2 rounded-full', when ? 'bg-emerald-500' : 'bg-slate-300']" />{{ name }}</span>
-            <span class="text-slate-500">{{ when ? date(when) : 'Not recorded' }}{{ where ? ' · ' + where : '' }}</span>
+          <li v-for="[name, when, where] in sacraments" :key="name" class="flex items-start justify-between gap-3">
+            <span class="flex shrink-0 items-center gap-2"><span :class="['h-2 w-2 rounded-full', when ? 'bg-emerald-500' : 'bg-slate-300']" />{{ name }}</span>
+            <span class="text-right text-slate-500">{{ when ? date(when) : 'Not recorded' }}<span v-if="where" class="block text-xs">{{ where }}</span></span>
           </li>
         </ul>
       </div>

@@ -6,6 +6,7 @@ const hash = import.meta.env.VITE_ROUTER === 'hash' || location.protocol === 'fi
 const routes = [
   { path: '/login', component: () => import('./views/LoginView.vue'), meta: { guest: true } },
   { path: '/register', component: () => import('./views/RegisterView.vue'), meta: { guest: true } },
+  { path: '/guide', component: () => import('./views/HelpView.vue'), meta: { public: true, standalone: true } },
   {
     path: '/',
     component: () => import('./components/AppLayout.vue'),
@@ -27,6 +28,8 @@ const routes = [
       { path: 'pastoral', component: () => import('./views/PastoralView.vue') },
       { path: 'bookings', component: () => import('./views/BookingsView.vue') },
       { path: 'settings', component: () => import('./views/SettingsView.vue') },
+      { path: 'users', component: () => import('./views/UsersView.vue') },
+      { path: 'help', component: () => import('./views/HelpView.vue') },
     ],
   },
   { path: '/:pathMatch(.*)*', redirect: '/' },
@@ -40,6 +43,7 @@ export const router = createRouter({
 
 router.beforeEach((to) => {
   const auth = useAuthStore()
+  if (to.meta.public) return
   if (!to.meta.guest && !auth.isAuthenticated) return '/login'
   if (to.meta.guest && auth.isAuthenticated) return '/'
 })

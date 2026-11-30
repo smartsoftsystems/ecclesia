@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="How to use Ecclesia: church structure, membership, groups, finance, projects, giving, announcements, the liturgical calendar, bookings and offline sync.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+</head>
+<body>
+<title>Ecclesia User Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<style>
+/* Layout: sticky top bar, contents rail on the left, one reading column with wider figures. */
+:root {
+  --bg: #f6f7fb;
+  --surface: #ffffff;
+  --ink: #191a33;
+  --muted: #565a7a;
+  --line: #e2e4f0;
+  --accent: #3730a3;
+  --accent-soft: #eceefe;
+  --gold: #f59e0b;
+  --gold-ink: #1e1b4b;
+  --tip-bg: #ecfdf3;
+  --tip-line: #16a34a;
+  --warn-bg: #fff7e6;
+  --warn-line: #d97706;
+  --code-bg: #f0f1f8;
+  --shadow: 0 1px 2px rgba(25, 26, 51, .06), 0 4px 18px rgba(25, 26, 51, .06);
+  --lit-green: #16a34a; --lit-violet: #7c3aed; --lit-white: #ffffff; --lit-red: #dc2626; --lit-rose: #f472b6; --lit-black: #1e293b;
+  --font-body: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #10112a; --surface: #181a38; --ink: #e8e9f7; --muted: #a3a6c8; --line: #2b2e55;
+    --accent: #a5b4fc; --accent-soft: #23265a; --gold: #fbbf24; --gold-ink: #1e1b4b;
+    --tip-bg: #0f2a1d; --tip-line: #34d399; --warn-bg: #2c2110; --warn-line: #fbbf24; --code-bg: #22244a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 18px rgba(0, 0, 0, .25); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #10112a; --surface: #181a38; --ink: #e8e9f7; --muted: #a3a6c8; --line: #2b2e55;
+  --accent: #a5b4fc; --accent-soft: #23265a; --gold: #fbbf24; --gold-ink: #1e1b4b;
+  --tip-bg: #0f2a1d; --tip-line: #34d399; --warn-bg: #2c2110; --warn-line: #fbbf24; --code-bg: #22244a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 18px rgba(0, 0, 0, .25); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 76px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }
+img, video { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+
+/* Top bar */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.topbar-inner { display: flex; align-items: center; gap: 14px; height: 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1440px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.brand svg { width: 32px; height: 32px; flex: none; }
+.brand small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; line-height: 1.1; }
+.search { position: relative; flex: 1; max-width: 460px; margin-left: auto; }
+.search input { width: 100%; font: inherit; font-size: 15px; padding: 9px 12px 9px 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.search svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--muted); }
+.results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); max-height: 60vh; overflow: auto; padding: 6px; }
+.results a { display: block; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--ink); }
+.results a:hover, .results a.active { background: var(--accent-soft); }
+.results b { display: block; font-size: 14px; }
+.results span { display: block; font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.results .none { padding: 10px; color: var(--muted); font-size: 14px; }
+.toc-toggle { display: none; font: inherit; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+
+/* Shell */
+.shell { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 40px; max-width: 1440px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 64px); align-self: start; max-height: calc(100vh - 64px - env(safe-area-inset-top, 0px)); overflow: auto; padding-block: 24px 40px; font-size: 14px; }
+.toc p { margin: 18px 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.toc p:first-child { margin-top: 0; }
+.toc a { display: block; padding: 5px 10px; border-radius: 7px; color: var(--ink); text-decoration: none; border-left: 2px solid transparent; }
+.toc a:hover { background: var(--accent-soft); }
+.toc a.current { color: var(--accent); font-weight: 600; border-left-color: var(--accent); background: var(--accent-soft); border-radius: 0 7px 7px 0; }
+.doc { min-width: 0; padding-block: 32px 96px; }
+.doc > section, .doc > header { max-width: 860px; }
+
+/* Type */
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; }
+h1 { font: 700 clamp(34px, 5vw, 48px)/1.08 var(--font-display); margin: 0 0 14px; letter-spacing: -.01em; }
+h2 { font: 700 30px/1.2 var(--font-display); margin: 0 0 10px; }
+h3 { font-size: 19px; font-weight: 650; margin: 34px 0 8px; }
+h4 { font-size: 16px; margin: 22px 0 6px; }
+p, li { max-width: 68ch; }
+.lede { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+.eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+code, kbd { overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .88em; background: var(--code-bg); border-radius: 5px; padding: 1px 6px; }
+.ui { font-weight: 600; white-space: nowrap; }
+section { padding-top: 56px; margin-top: 56px; border-top: 1px solid var(--line); }
+section.first { border-top: 0; margin-top: 8px; padding-top: 0; }
+.who { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 16px; }
+.who span { font-size: 12.5px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+/* Hero role cards */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 8px 0 8px; max-width: 980px; }
+.role { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 14px; box-shadow: var(--shadow); }
+.role:hover { border-color: var(--accent); }
+.role b { display: block; font-size: 16px; margin-bottom: 4px; }
+.role span { display: block; font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+/* Figures */
+figure { margin: 22px 0 26px; max-width: 980px; }
+figure.shot img { border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow); cursor: zoom-in; background: var(--surface); }
+figure.narrow img { max-width: min(560px, 100%); }
+figure.xnarrow img { max-width: min(420px, 100%); }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
+.phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 220px)); gap: 18px; margin: 22px 0 26px; }
+.phones figure { margin: 0; }
+.phones img { border-radius: 26px; border: 6px solid #1b1c35; box-shadow: var(--shadow); cursor: zoom-in; }
+
+/* Numbered callouts: the numbers match the gold markers drawn on the screenshot. */
+ol.callouts { list-style: none; padding: 0; margin: 4px 0 22px; display: grid; gap: 8px; max-width: 760px; }
+ol.callouts li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+ol.callouts li::before { content: attr(data-n); width: 26px; height: 26px; border-radius: 50%; background: var(--gold); color: var(--gold-ink); font-weight: 700; font-size: 14px; line-height: 26px; text-align: center; margin-top: 1px; }
+
+/* Procedures */
+ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 10px 0 22px; display: grid; gap: 10px; }
+ol.steps > li { counter-increment: step; position: relative; padding-left: 40px; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+
+/* Notes */
+.note, .warn { border-radius: 12px; padding: 12px 16px; margin: 18px 0; max-width: 760px; font-size: 15px; border-left: 4px solid; }
+.note { background: var(--tip-bg); border-color: var(--tip-line); }
+.warn { background: var(--warn-bg); border-color: var(--warn-line); }
+.note b:first-child, .warn b:first-child { display: block; margin-bottom: 2px; }
+
+/* Demonstrations */
+.demo { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px; box-shadow: var(--shadow); max-width: 980px; }
+.demo video { width: 100%; border-radius: 10px; background: #0b0c1e; }
+.demo.phone { max-width: 320px; }
+.demo figcaption { display: flex; gap: 10px; align-items: baseline; margin: 10px 4px 2px; }
+.demo figcaption b { color: var(--ink); }
+.badge-demo { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink); background: var(--gold); border-radius: 6px; padding: 2px 7px; flex: none; }
+.demos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin: 18px 0 8px; max-width: 980px; }
+.demos a { display: block; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); }
+.demos a:hover { border-color: var(--accent); }
+.demos img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; width: 100%; border-bottom: 1px solid var(--line); }
+.demos span { display: block; padding: 10px 12px 12px; font-size: 14px; font-weight: 600; }
+.demos small { display: block; font-weight: 400; color: var(--muted); }
+
+/* Tables */
+.table-wrap { overflow-x: auto; margin: 16px 0 24px; max-width: 980px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); background: var(--bg); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td.c { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.w { color: var(--tip-line); font-weight: 700; }
+.r { color: var(--accent); font-weight: 600; }
+.x { color: var(--muted); }
+
+/* Status chips (mirrors the app) */
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 2px 10px; border-radius: 999px; white-space: nowrap; }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.ok { background: #e7f8ef; color: #047857; }
+.chip.up { background: #fff3d6; color: #92400e; }
+.chip.off { background: #e5e7eb; color: #374151; }
+.chip.att { background: #ffe4e6; color: #be123c; }
+.chip.run { background: #e0f2fe; color: #0369a1; }
+
+/* Liturgical colours */
+.swatches { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 12px 0 20px; font-size: 14px; }
+.swatches span { display: inline-flex; align-items: center; gap: 8px; }
+.swatches i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); display: inline-block; }
+
+details.faq { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 0 16px; margin: 10px 0; max-width: 820px; }
+details.faq summary { cursor: pointer; font-weight: 600; padding: 13px 0; }
+details.faq[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+dl.gloss { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 10px 22px; max-width: 820px; }
+dl.gloss dt { font-weight: 650; }
+dl.gloss dd { margin: 0; color: var(--muted); }
+
+/* Lightbox */
+dialog.lightbox { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
+dialog.lightbox::backdrop { background: rgba(8, 9, 25, .86); }
+dialog.lightbox img { max-width: 96vw; max-height: 88vh; width: auto; border-radius: 10px; }
+dialog.lightbox p { color: #e8e9f7; text-align: center; font-size: 14px; margin: 10px 0 0; }
+dialog.lightbox button { position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); font: 600 15px var(--font-body); background: #fff; color: #191a33; border: 0; border-radius: 10px; padding: 8px 14px; cursor: pointer; }
+
+footer.end { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; max-width: 860px; }
+
+@media (max-width: 1000px) {
+  .shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .toc { display: none; position: fixed; inset: calc(env(safe-area-inset-top, 0px) + 64px) 0 0 0; max-height: none; z-index: 15; background: var(--surface); padding: 20px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); }
+  .toc.open { display: block; }
+  .toc-toggle { display: inline-block; }
+  .brand small { display: none; }
+}
+@media (max-width: 560px) {
+  .brand span.name { display: none; }
+  h2 { font-size: 26px; }
+  dl.gloss { grid-template-columns: 1fr; gap: 2px 0; }
+  dl.gloss dd { margin-bottom: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#start">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#312e81"/><path d="M29 10h6v10h10v6H35v28h-6V26H19v-6h10z" fill="#fbbf24"/></svg>
+      <span class="name">Ecclesia User Guide<small>Church management, online and offline</small></span>
+    </a>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search the guide" autocomplete="off" aria-label="Search the guide" aria-controls="results">
+      <div id="results" class="results" hidden></div>
+    </div>
+    <button class="toc-toggle" id="toc-toggle" aria-expanded="false" aria-controls="toc">Contents</button>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="toc" id="toc" aria-label="Contents">
+    <p>Getting started</p>
+    <a href="#start">Welcome</a>
+    <a href="#demos">Video demonstrations</a>
+    <a href="#signin">Signing in and installing</a>
+    <a href="#dashboard">The screen at a glance</a>
+    <a href="#who-can">Who can do what</a>
+    <p>Church records</p>
+    <a href="#structure">Church structure</a>
+    <a href="#membership">Membership</a>
+    <a href="#groups">Groups and SCCs</a>
+    <p>Money and projects</p>
+    <a href="#finance">Finance</a>
+    <a href="#projects">Development projects</a>
+    <a href="#giving">Giving and donors</a>
+    <p>Parish life</p>
+    <a href="#announcements">Announcements and events</a>
+    <a href="#pastoral">Pastoral calendar and readings</a>
+    <a href="#bookings">Bookings with the priest's office</a>
+    <a href="#faithful">For the faithful</a>
+    <p>Running the system</p>
+    <a href="#users">Users and roles</a>
+    <a href="#offline">Working offline and syncing</a>
+    <a href="#faq">Troubleshooting</a>
+    <a href="#glossary">Glossary</a>
+  </nav>
+
+  <main class="doc" id="doc">
+    <header>
+      <section id="start" class="first">
+        <p class="eyebrow">User guide · version 1.0</p>
+        <h1>Ecclesia User Guide</h1>
+        <p class="lede">Ecclesia keeps a diocese's records in one place: churches and parishes, members and families, groups and Small Christian Communities, money, projects, giving, announcements, the liturgical calendar and bookings with the priest's office. It works on a computer, a tablet or a phone, with or without an internet connection.</p>
+        <p>Start with the part of the guide that matches your work:</p>
+        <div class="roles">
+          <a class="role" href="#structure"><b>Diocese and parish administrators</b><span>Set up the hierarchy, give people access and see everything below your level.</span></a>
+          <a class="role" href="#membership"><b>Priests and the parish office</b><span>Register members, run groups, post notices, keep the calendar and answer booking requests.</span></a>
+          <a class="role" href="#finance"><b>Treasurers and finance officers</b><span>Record collections and expenses, transfer between accounts, follow projects and giving.</span></a>
+          <a class="role" href="#groups"><b>Group and SCC officials</b><span>Moderators, secretaries and treasurers manage their own group's members and books.</span></a>
+          <a class="role" href="#faithful"><b>The faithful</b><span>Read announcements and the day's readings, and book a Mass intention or a sacrament.</span></a>
+        </div>
+        <div class="note"><b>Try it with the demo accounts</b>The demonstration server has a sample diocese with four parishes and about 440 members. Every demo account uses the password <code>password</code>: <code>diocese@church.test</code> (diocese administrator), <code>priest@church.test</code>, <code>secretary@church.test</code>, <code>treasurer@church.test</code>, <code>youth.treasurer@church.test</code> (a group treasurer) and <code>faithful@church.test</code>.</div>
+      </section>
+    </header>
+
+    <section id="demos">
+      <p class="eyebrow">Watch first</p>
+      <h2>Video demonstrations</h2>
+      <p>Each demonstration is under 30 seconds and shows one task from start to finish in the real app. The numbered captions match the steps written out in each section.</p>
+      <div class="demos">
+        <a href="#demo-member"><img src="media/demo-register-member-poster.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><span>Register a member and add her to a group<small>Membership · 20 s</small></span></a>
+        <a href="#demo-offline"><img src="media/demo-offline-sync-poster.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><span>Keep working when the connection drops<small>Offline and sync · 19 s</small></span></a>
+        <a href="#demo-contribution"><img src="media/demo-record-contribution-poster.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><span>Record a contribution and print the receipt<small>Giving · 19 s</small></span></a>
+        <a href="#demo-project"><img src="media/demo-project-progress-poster.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><span>Update a project's progress<small>Projects · 13 s</small></span></a>
+        <a href="#demo-book"><img src="media/demo-book-service-poster.jpg" width="390" height="844" loading="lazy" decoding="async" alt=""><span>Book a Mass intention from a phone<small>Faithful · 16 s</small></span></a>
+        <a href="#demo-approve"><img src="media/demo-approve-booking-poster.jpg" width="1280" height="800" loading="lazy" decoding="async" alt=""><span>Approve a booking request<small>Priest's office · 15 s</small></span></a>
+      </div>
+    </section>
+
+    <section id="signin">
+      <p class="eyebrow">Getting started</p>
+      <h2>Signing in and installing the app</h2>
+      <figure class="shot"><img src="media/login.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="The sign-in screen with email, password and demo account buttons"></figure>
+      <ol class="callouts">
+        <li data-n="1">Sign in with your <b>email address or phone number</b> and the password your administrator gave you.</li>
+        <li data-n="2"><span class="ui">New member? Register</span> creates a self-service account for the faithful. <span class="ui">User guide</span> opens this guide. <span class="ui">Server settings</span> is only needed in the phone and desktop apps.</li>
+        <li data-n="3">On the demonstration server, these buttons fill in a demo account for you.</li>
+      </ol>
+      <p>After the first sign-in the app downloads the records you are allowed to see. A parish office usually takes under a minute, and the status chip in the top right turns to <span class="chip ok">Synced</span> when it is done. From then on you stay signed in on that device for up to six months, even with no connection.</p>
+
+      <h3>Registering as a member of the faithful</h3>
+      <figure class="shot narrow"><img src="media/register.jpg" width="768" height="666" loading="lazy" decoding="async" alt="Registration form with name, email, phone, church and password"></figure>
+      <ol class="steps">
+        <li>On the sign-in screen choose <span class="ui">New member? Register</span>.</li>
+        <li>Enter your name, email and phone, and pick <b>your church</b> from the list. The list shows the whole diocese; choose the church or outstation where you worship.</li>
+        <li>Choose a password of at least 8 characters and select <span class="ui">Create account</span>. A member record is created for you at that church and you are signed in.</li>
+      </ol>
+
+      <h3>Installing on a phone, tablet or computer</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Device</th><th>How to install</th></tr></thead>
+        <tbody>
+          <tr><td>Android phone (Chrome)</td><td>Open the church's Ecclesia address, then menu ⋮ › <b>Install app</b> or <b>Add to Home screen</b>. Your parish may also give you the Android app.</td></tr>
+          <tr><td>iPhone or iPad (Safari)</td><td>Open the address, tap Share › <b>Add to Home Screen</b>.</td></tr>
+          <tr><td>Windows, Mac or Linux browser</td><td>Chrome or Edge: the install icon at the right of the address bar, or menu › <b>Install Ecclesia</b>.</td></tr>
+          <tr><td>Desktop app</td><td>Run the installer from your diocese's IT office. On first start, open <span class="ui">Server settings</span> on the sign-in screen and enter the server address they give you.</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot xnarrow"><img src="media/login-server.jpg" width="672" height="596" loading="lazy" decoding="async" alt="Server settings box below the sign-in form"><figcaption>Server settings, used by the phone and desktop apps to find your diocese's server.</figcaption></figure>
+      <div class="note"><b>Installed or in the browser, it works offline</b>Once you have signed in once, the app opens without a connection, including on a plane or in an outstation with no signal.</div>
+    </section>
+
+    <section id="dashboard">
+      <p class="eyebrow">Getting started</p>
+      <h2>The screen at a glance</h2>
+      <figure class="shot"><img src="media/dashboard.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Dashboard for the diocese with numbered callouts"></figure>
+      <ol class="callouts">
+        <li data-n="1"><b>Viewing</b> picks the unit you are working in. Every screen shows that unit <i>and everything below it</i>: choose the diocese for the bird's-eye view, or a parish to focus on it. The app remembers your choice.</li>
+        <li data-n="2"><b>Sync status.</b> <span class="chip ok">Synced</span> means everything is uploaded. Tap it to sync now. See <a href="#offline">Working offline</a> for the other states.</li>
+        <li data-n="3"><b>Help for this page.</b> Opens this guide at the section for the screen you are on.</li>
+        <li data-n="4"><b>Today in the liturgy:</b> the season, celebration, cycle, readings and any reflection your parish has added.</li>
+        <li data-n="5"><b>Counts</b> of deaneries, parishes and churches below you, members, families, SCCs, groups and booking requests waiting for an answer. Each tile opens its module.</li>
+        <li data-n="6"><b>Money at a glance</b> (finance roles only): income, expense and net for the year, cash and bank balances, a six-month chart, and income split by the next level down.</li>
+      </ol>
+      <p>Lower on the dashboard you will find active projects with how far each is funded and complete, upcoming events, and the latest announcements. On a phone, the menu is behind the <span class="ui">☰</span> button at the top left.</p>
+      <figure class="shot"><img src="media/dashboard-full.jpg" width="1920" height="2373" loading="lazy" decoding="async" alt="The full diocese dashboard including projects, events and announcements"><figcaption>The whole dashboard for a diocese administrator.</figcaption></figure>
+    </section>
+
+    <section id="who-can">
+      <p class="eyebrow">Getting started</p>
+      <h2>Who can do what</h2>
+      <p>Access comes from a <b>role on a unit</b>. A role given at a parish covers the parish and every church and outstation in it; a role at the diocese covers everything. If a menu item or a button is missing, your role does not include it.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Role</th><th>Structure</th><th>Members</th><th>Groups</th><th>Finance</th><th>Projects</th><th>Giving</th><th>Notices</th><th>Pastoral</th><th>Bookings</th></tr></thead>
+        <tbody>
+          <tr><td><b>Administrator</b></td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td></tr>
+          <tr><td><b>Priest</b></td><td class="c r">View</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c r">View</td><td class="c w">Edit</td><td class="c r">View</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td></tr>
+          <tr><td><b>Secretary / parish office</b></td><td class="c r">View</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c x">—</td><td class="c r">View</td><td class="c r">View</td><td class="c w">Edit</td><td class="c r">View</td><td class="c w">Edit</td></tr>
+          <tr><td><b>Treasurer / finance</b></td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td></tr>
+          <tr><td><b>Auditor / viewer</b></td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td></tr>
+          <tr><td><b>Faithful</b></td><td class="c r">View</td><td class="c x">—</td><td class="c x">—</td><td class="c x">—</td><td class="c x">Progress only</td><td class="c x">—</td><td class="c r">View</td><td class="c r">View</td><td class="c x">Own requests</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Office holders in groups and SCCs</h3>
+      <p>A member who holds an office in a group or Small Christian Community gets rights over <b>that group only</b>, even with no parish role. Their user account must be linked to their member record (see <a href="#users">Users and roles</a>).</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Office</th><th>Group members &amp; details</th><th>Group books</th><th>Group projects</th><th>Group giving</th><th>Group notices</th></tr></thead>
+        <tbody>
+          <tr><td><b>Moderator / Chairperson</b></td><td class="c w">Edit</td><td class="c r">View</td><td class="c w">Edit</td><td class="c r">View</td><td class="c w">Edit</td></tr>
+          <tr><td><b>Secretary</b></td><td class="c w">Edit</td><td class="c r">View</td><td class="c r">View</td><td class="c r">View</td><td class="c w">Edit</td></tr>
+          <tr><td><b>Treasurer</b></td><td class="c r">View</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c w">Edit</td><td class="c x">—</td></tr>
+        </tbody>
+      </table></div>
+      <figure class="shot"><img src="media/official-finance.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="A youth group treasurer viewing only the group's books"><figcaption>The Youth group's treasurer signs in with a faithful account, yet can keep the group's books. The parish books stay hidden from them.</figcaption></figure>
+    </section>
+
+    <section id="structure">
+      <p class="eyebrow">Church records</p>
+      <h2>Church structure</h2>
+      <div class="who"><span>Administrators</span><span>Diocese and parish office</span></div>
+      <p>The structure has four levels: <b>Diocese › Deanery › Parish › Church / Outstation</b>. The system administrator can rename the levels under <span class="ui">Sync &amp; Settings</span>, for example to call a parish a "Mission".</p>
+      <figure class="shot"><img src="media/structure.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Church structure table with members, SCCs and groups per unit"></figure>
+      <ol class="callouts">
+        <li data-n="1"><span class="ui">+ Add unit</span> adds a unit below the one you are viewing.</li>
+        <li data-n="2">Each row has <span class="ui">+ Parish</span>, <span class="ui">+ Church / Outstation</span> and so on to add a unit directly under it, and <span class="ui">Edit</span> to rename it or change its details.</li>
+        <li data-n="3">Select a unit's name to start working in that unit. The <b>Viewing</b> box at the top changes to it.</li>
+      </ol>
+      <h3>Add a church or outstation</h3>
+      <ol class="steps">
+        <li>Open <span class="ui">Church Structure</span> and select <span class="ui">Expand all</span>.</li>
+        <li>On the parish row, select <span class="ui">+ Church / Outstation</span>.</li>
+        <li>Enter the name, a short <b>code</b> and any contact details, then <span class="ui">Save</span>. The code begins every member number issued in that church, for example <code>HFCP1-00028</code>.</li>
+      </ol>
+      <figure class="shot narrow"><img src="media/structure-add.jpg" width="1008" height="786" loading="lazy" decoding="async" alt="Form for a new outstation"></figure>
+      <div class="note"><b>Moving a parish to another deanery</b>Edit the parish and change <b>Belongs to</b>. Its churches, members, groups and books move with it.</div>
+    </section>
+
+    <section id="membership">
+      <p class="eyebrow">Church records</p>
+      <h2>Membership: individuals, families and SCCs</h2>
+      <div class="who"><span>Priest</span><span>Secretary</span><span>Administrator</span></div>
+      <figure class="shot"><img src="media/members.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Membership list with tabs, filters and export"></figure>
+      <ol class="callouts">
+        <li data-n="1">Three views of the same people: <b>Individuals</b>, <b>Families</b> and <b>Small Christian Communities</b>.</li>
+        <li data-n="2">Search by name, member number, phone or baptismal name, and filter by gender, status, SCC or sacraments. For example, choose <i>Not confirmed</i> to list candidates for confirmation.</li>
+        <li data-n="3"><span class="ui">Export CSV</span> saves the filtered list for a spreadsheet.</li>
+        <li data-n="4"><span class="ui">+ Member</span>, <span class="ui">+ Family</span> or <span class="ui">+ SCC</span>, depending on the tab.</li>
+      </ol>
+
+      <h3>Register a member</h3>
+      <figure class="demo" id="demo-member"><video controls preload="none" playsinline poster="media/demo-register-member-poster.jpg"><source src="media/demo-register-member.mp4" type="video/mp4"></video><figcaption><span class="badge-demo">Demo</span><span><b>Register a member and add her to a group.</b> 20 seconds.</span></figcaption></figure>
+      <ol class="steps">
+        <li>Open <span class="ui">Membership</span> and select <span class="ui">+ Member</span>.</li>
+        <li>Fill in <b>Personal details</b>. Only first name and surname are required.</li>
+        <li>Under <b>Church membership</b>, choose the home church, then the SCC and family. Those lists only show SCCs and families of that church.</li>
+        <li>Under <b>Sacraments</b>, record the dates of baptism, First Holy Communion, confirmation and marriage that are known.</li>
+        <li>Select <span class="ui">Save</span>. The member's page opens. The member number is issued by the server, so a new member shows <i>Number assigned on sync</i> until the device syncs.</li>
+      </ol>
+      <figure class="shot"><img src="media/member-form.jpg" width="1344" height="1104" loading="lazy" decoding="async" alt="Register member form"></figure>
+
+      <h3>A member's page</h3>
+      <figure class="shot"><img src="media/member-detail.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Member page with contact, sacraments and groups"></figure>
+      <ol class="callouts">
+        <li data-n="1"><span class="ui">Edit</span> or <span class="ui">Delete</span> the record. Mark someone who moved away as <b>Transferred</b> rather than deleting them.</li>
+        <li data-n="2">Sacraments received, with dates and place of baptism. A grey dot means not yet recorded.</li>
+        <li data-n="3">Groups the member belongs to and offices they hold. <b>Add to group</b> lists groups of their church and the levels above it.</li>
+      </ol>
+
+      <h3>Families</h3>
+      <p>A family groups a household. Open a family to see everyone in it, their relationship to the head of the family and whether each is baptised and confirmed. <span class="ui">+ Member</span> on a family page fills in the family, church and SCC for you.</p>
+      <figure class="shot"><img src="media/family-detail.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="A family page listing the household"></figure>
+
+      <h3>Small Christian Communities</h3>
+      <p>Each SCC (Jumuiya) belongs to a church and has its own officials, members and money box. Members join an SCC through the SCC field on their record or their family's record. Open an SCC to manage its officials and books exactly as for a group (next section).</p>
+      <figure class="shot"><img src="media/sccs.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="List of Small Christian Communities with counts"></figure>
+    </section>
+
+    <section id="groups">
+      <p class="eyebrow">Church records</p>
+      <h2>Groups and SCCs</h2>
+      <div class="who"><span>Priest</span><span>Secretary</span><span>Administrator</span><span>Group officials</span></div>
+      <p>Groups such as the Catholic Women Association, Catholic Men Association, Youth, Choir or PMC can be created at <b>any level</b>: one per parish, one for a deanery, or a single diocesan council. The list shows groups of the unit you are viewing and of the levels above it.</p>
+      <figure class="shot"><img src="media/groups.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Groups listed by level with their officials"></figure>
+      <h3>A group's page</h3>
+      <figure class="shot"><img src="media/group-detail.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Group page with moderator, secretary and treasurer"></figure>
+      <ol class="callouts">
+        <li data-n="1">The management team: <b>Moderator, Secretary and Treasurer</b>. Use <span class="ui">+ Appoint</span> on an empty office, and <span class="ui">End term</span> when someone steps down. An office has one holder at a time, so end the current term before appointing a successor. Other offices (vice moderator, chairperson) are listed beneath.</li>
+        <li data-n="2">Tabs for <b>Members</b>, the group's own <b>Finances</b>, <b>Projects</b>, <b>Notices &amp; events</b> and <b>Past officials</b>.</li>
+        <li data-n="3">Find a member of the parish and select <span class="ui">Add to group</span>. <span class="ui">Remove</span> takes them off the list.</li>
+      </ol>
+      <h3>The group's own books</h3>
+      <p>Every group and SCC keeps its money separately from the church. The <b>Finances</b> tab shows the balance, this year's income and expense, the group's accounts and its recent entries. The treasurer uses <span class="ui">+ Account</span> to open, for example, an M-Pesa account for the group, and <span class="ui">+ Transaction</span> to record subscriptions and spending. Higher levels see these totals in the <a href="#finance">consolidated finance view</a>.</p>
+      <figure class="shot"><img src="media/group-finance.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="A group's finance tab"></figure>
+      <p>The <b>Projects</b> tab holds projects that belong to the group, kept in the group's books. Group notices and events posted on the <b>Notices &amp; events</b> tab appear in the parish feed and calendar too.</p>
+    </section>
+
+    <section id="finance">
+      <p class="eyebrow">Money and projects</p>
+      <h2>Finance</h2>
+      <div class="who"><span>Treasurer</span><span>Administrator</span><span>Priest and auditor: view</span></div>
+      <p>Each church, parish, deanery, diocese, group, SCC and project keeps <b>its own books</b>. Nothing is merged: the reports add them up for whoever is looking from above. All amounts are in Kenya shillings unless your diocese has set another currency.</p>
+      <figure class="shot"><img src="media/finance-overview.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Consolidated finance overview for the diocese"></figure>
+      <ol class="callouts">
+        <li data-n="1"><b>Period.</b> All totals on the page use these dates. Balances are as at the end date.</li>
+        <li data-n="2">Income, expense, surplus or deficit, and cash and bank balance for everything below the unit you are viewing.</li>
+        <li data-n="3"><b>Bird's-eye view.</b> One row for the unit's own books and one per unit below it, each including the groups, SCCs and projects inside it. Select a name to drill down into it.</li>
+        <li data-n="4"><span class="ui">Transfer</span>, <span class="ui">+ Account</span> and <span class="ui">+ Transaction</span>.</li>
+      </ol>
+      <p>Further down the overview are a 12-month income and expense chart, the balances by type of book (church, groups, SCCs, project funds) and the largest income and expense categories.</p>
+      <figure class="shot"><img src="media/finance-overview-full.jpg" width="1920" height="2106" loading="lazy" decoding="async" alt="Full finance overview including charts and categories"></figure>
+
+      <h3>Record income or an expense</h3>
+      <ol class="steps">
+        <li>Select <span class="ui">+ Transaction</span>.</li>
+        <li>Choose <b>Income (money in)</b> or <b>Expense (money out)</b>, then the account it went into or came out of.</li>
+        <li>Enter the amount and date, the category (the list shows income or expense categories to match), the payment method, who paid or was paid, and the receipt number or M-Pesa code.</li>
+        <li>If the money belongs to a project, choose it under <b>Project</b> so it counts towards that project's spending.</li>
+        <li>Select <span class="ui">Save</span>. The entry appears at once and uploads at the next sync.</li>
+      </ol>
+      <figure class="shot narrow"><img src="media/transaction-form.jpg" width="1008" height="804" loading="lazy" decoding="async" alt="Record transaction form"></figure>
+      <div class="note"><b>Contributions are entered once</b>A gift recorded under <a href="#giving">Giving</a> is posted into the books automatically. Do not record it again as income.</div>
+
+      <h3>Transfer between accounts</h3>
+      <p>Use <span class="ui">Transfer</span> when money moves between two accounts, for example banking the Sunday cash collection. It records the money leaving one account and arriving in the other. Transfers are not counted as income or expense, so the totals stay true.</p>
+      <figure class="shot xnarrow"><img src="media/transfer.jpg" width="672" height="591" loading="lazy" decoding="async" alt="Transfer between accounts form"></figure>
+
+      <h3>Accounts and statements</h3>
+      <p>The <b>Accounts</b> tab lists every account with its owner and balance. Open an account for its statement: opening balance, each entry with money in, money out and running balance, and the closing balance for the period. <span class="ui">Print statement</span> prints a clean copy for the finance committee.</p>
+      <figure class="shot"><img src="media/account-statement.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Account statement with running balance"></figure>
+      <ol class="callouts">
+        <li data-n="1">Print, edit the account's details, or record an entry straight into this account.</li>
+        <li data-n="2">The opening balance at the start of the period, worked out from all earlier entries.</li>
+      </ol>
+      <h3>Correcting mistakes</h3>
+      <p>On the <b>Transactions</b> tab, <span class="ui">Edit</span> corrects an entry. On a statement, <span class="ui">Void</span> cancels an entry while keeping it on record, struck through, so the audit trail stays complete. Entries created by a contribution or a transfer cannot be edited here; change the contribution instead.</p>
+      <figure class="shot"><img src="media/finance-transactions.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Transactions list with search and filters"></figure>
+      <h3>Categories</h3>
+      <p>The diocese provides shared categories such as Sunday Offertory, Tithe, Harambee / Fundraising, Staff Salaries, Diocesan Levy and Construction. A parish can add its own on the <b>Categories</b> tab.</p>
+      <div class="warn"><b>Two people changing the same entry</b>If someone edits a money entry while you were offline and changing it too, your change is not applied. The other version is kept and you are asked to review it. See <a href="#conflicts">Conflicts</a>.</div>
+    </section>
+
+    <section id="projects">
+      <p class="eyebrow">Money and projects</p>
+      <h2>Development projects</h2>
+      <div class="who"><span>Priest</span><span>Treasurer</span><span>Administrator</span><span>Group moderator and treasurer</span></div>
+      <p>A project can belong to a church or parish, a group or an SCC. Create church and parish projects from <span class="ui">Projects</span> (they belong to the unit you are viewing) and group or SCC projects from that group's <b>Projects</b> tab.</p>
+      <figure class="shot"><img src="media/projects.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Project list with funding and progress"></figure>
+      <figure class="shot"><img src="media/project-detail.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Project page with lifecycle, figures and tabs"></figure>
+      <ol class="callouts">
+        <li data-n="1">Where the project is in its life: proposed, planning, approved, fundraising, in progress, completed (or on hold or cancelled). Change it with <span class="ui">Edit</span>.</li>
+        <li data-n="2"><b>Budget</b> (the total of the budget lines), <b>committed</b> by grants and other sources, <b>raised</b> (gifts to the project's campaigns plus money received from sources), <b>spent</b>, and the <b>funding gap</b> still to find.</li>
+        <li data-n="3">How far it is funded, how much of the budget is used, and how much of the work is complete.</li>
+        <li data-n="4">Tabs for each stage of the work.</li>
+      </ol>
+      <h3>Plan: budget lines</h3>
+      <p>On the <b>Budget</b> tab add each item with quantity and unit cost (for example 10 weeks of masons' labour at KES 180,000 a week). The budget total and the breakdown by category update as you go.</p>
+      <figure class="shot"><img src="media/project-budget.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Budget lines with quantity and unit cost"></figure>
+      <h3>Fund: sources and campaigns</h3>
+      <p>On the <b>Funding</b> tab, record grants, loans and transfers from reserves with the amount committed and the amount received so far. Select <span class="ui">+ Campaign</span> to start fundraising from parishioners: it is created for this project with the funding gap as its target and the project account to receive the money.</p>
+      <figure class="shot"><img src="media/project-funding.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Funding sources and campaigns"></figure>
+      <h3>Execute: milestones and expenses</h3>
+      <figure class="demo" id="demo-project"><video controls preload="none" playsinline poster="media/demo-project-progress-poster.jpg"><source src="media/demo-project-progress.mp4" type="video/mp4"></video><figcaption><span class="badge-demo">Demo</span><span><b>Mark a milestone done and watch progress update.</b> 13 seconds.</span></figcaption></figure>
+      <p>Break the work into <b>milestones</b> with a due date and a <b>weight</b> for how much of the work each represents. <span class="ui">Start</span> and <span class="ui">Mark done</span> update a milestone; overdue ones are flagged in red. The project's <b>% complete</b> is the weight of finished milestones divided by the total weight, and is recalculated as soon as the change syncs.</p>
+      <figure class="shot"><img src="media/project-milestones.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Milestones with status and weight"></figure>
+      <p>On the <b>Expenses</b> tab, <span class="ui">+ Expense</span> records payments from the project account and tags them to the project. Set the project account first with <span class="ui">Edit</span> if the button is missing.</p>
+      <figure class="shot"><img src="media/project-expenses.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Project expenses"></figure>
+    </section>
+
+    <section id="giving">
+      <p class="eyebrow">Money and projects</p>
+      <h2>Giving and donors</h2>
+      <div class="who"><span>Treasurer</span><span>Administrator</span><span>Priest and secretary: view</span></div>
+      <p>A <b>campaign</b> is any cause people give to: a harambee for the parish hall, the annual thanksgiving, tithe, an appeal for the needy. Donors make <b>pledges</b> and pay them through <b>contributions</b>.</p>
+      <figure class="shot"><img src="media/giving.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Giving overview with campaigns"></figure>
+      <ol class="callouts">
+        <li data-n="1">Given this year, active campaigns and the number of donors.</li>
+        <li data-n="2">Campaigns, the latest contributions, and the donor register with each donor's total.</li>
+        <li data-n="3">Start a new campaign for the unit you are viewing.</li>
+      </ol>
+      <h3>Set up a campaign</h3>
+      <p>Give it a name, type, target and dates. Choose a <b>receiving account</b> and an <b>income category</b>: every contribution is then posted to that account automatically. Link it to a project if the money is for one.</p>
+      <h3>Record a contribution</h3>
+      <figure class="demo" id="demo-contribution"><video controls preload="none" playsinline poster="media/demo-record-contribution-poster.jpg"><source src="media/demo-record-contribution.mp4" type="video/mp4"></video><figcaption><span class="badge-demo">Demo</span><span><b>Record a contribution against a pledge, then open the receipt.</b> 19 seconds.</span></figcaption></figure>
+      <ol class="steps">
+        <li>Open the campaign and select <span class="ui">+ Contribution</span>.</li>
+        <li>Choose the donor. If they made a pledge to this campaign, choose it under <b>Against pledge</b>.</li>
+        <li>Enter the amount, date, method (cash, M-Pesa, bank, cheque, card or in kind) and the M-Pesa code or other reference.</li>
+        <li>Select <span class="ui">Save</span>. When it syncs, the server issues a receipt number and posts the income to the campaign's account. A pledge becomes <b>fulfilled</b> once it is paid in full.</li>
+      </ol>
+      <figure class="shot narrow"><img src="media/contribution-form.jpg" width="1008" height="603" loading="lazy" decoding="async" alt="Record contribution form"></figure>
+      <figure class="shot"><img src="media/campaign.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Campaign page with raised, target and pledged"></figure>
+      <ol class="callouts">
+        <li data-n="1"><span class="ui">Edit</span>, <span class="ui">+ Pledge</span> and <span class="ui">+ Contribution</span>.</li>
+        <li data-n="2">Raised so far, the target and the total pledged.</li>
+      </ol>
+      <h3>Receipts and pledges</h3>
+      <p><span class="ui">Receipt</span> beside a contribution shows a printable receipt. The <b>Pledges</b> tab shows each pledge, how much has been paid and when it is due.</p>
+      <figure class="shot xnarrow"><img src="media/receipt.jpg" width="672" height="447" loading="lazy" decoding="async" alt="Contribution receipt"></figure>
+      <figure class="shot"><img src="media/pledges.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Pledges with paid amount and progress"></figure>
+      <h3>Donors</h3>
+      <p>A donor can be a person, a family, an organisation, a group or an SCC, and can be linked to a member record so their giving appears on their member page. Tick <b>Keep anonymous</b> and their name is shown as "Anonymous" on lists and receipts.</p>
+      <figure class="shot"><img src="media/donors.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Donor register"></figure>
+      <div class="note"><b>Gifts in kind</b>Choose the method <b>In kind</b> and describe the gift (for example "20 bags of cement"). It counts towards the campaign but is not posted as money into an account.</div>
+    </section>
+
+    <section id="announcements">
+      <p class="eyebrow">Parish life</p>
+      <h2>Announcements, activities and events</h2>
+      <div class="who"><span>Priest</span><span>Secretary</span><span>Administrator</span><span>Group moderator and secretary</span><span>Everyone: read</span></div>
+      <p>Notices posted at a level reach everyone <b>below</b> it: a pastoral letter posted at the diocese appears in every church; a parish notice appears in all its outstations.</p>
+      <figure class="shot"><img src="media/announcements.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Announcements feed with a pinned pastoral letter"></figure>
+      <h3>Post an announcement</h3>
+      <ol class="steps">
+        <li>Select <span class="ui">+ Announcement</span> and choose where to publish it (<b>Publish to</b>).</li>
+        <li>Write a title and message and choose a category: general, liturgy, notice, obituary, wedding banns, youth or finance.</li>
+        <li>Optionally set <b>Publish from</b> to schedule it and <b>Expires</b> to take it down automatically, for example after the third reading of the banns. <b>Pin to top</b> keeps it first.</li>
+      </ol>
+      <figure class="shot narrow"><img src="media/announcement-form.jpg" width="1008" height="933" loading="lazy" decoding="async" alt="New announcement form"></figure>
+      <h3>Events and the calendar</h3>
+      <p><span class="ui">+ Event</span> adds a Mass, meeting, retreat, fundraiser or other activity with its venue and time. An event can repeat <b>weekly</b> or <b>monthly</b>. The <b>Calendar</b> tab shows the month; <b>Upcoming</b> lists what is next.</p>
+      <figure class="shot"><img src="media/events-calendar.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Month calendar of events"></figure>
+      <figure class="shot"><img src="media/events-upcoming.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Upcoming events list"></figure>
+    </section>
+
+    <section id="pastoral">
+      <p class="eyebrow">Parish life</p>
+      <h2>Pastoral calendar and readings</h2>
+      <div class="who"><span>Everyone: read</span><span>Priest and administrator: edit</span></div>
+      <p>The calendar follows the General Roman Calendar: seasons, Sundays, solemnities and feasts, the Sunday cycle (Year A, B or C) and the weekday cycle (I or II). It is worked out for every year, so it is always available offline.</p>
+      <figure class="shot"><img src="media/pastoral.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Liturgical calendar month view and day detail"></figure>
+      <ol class="callouts">
+        <li data-n="1">Move between months.</li>
+        <li data-n="2">Select a day. Sundays have red numbers, and Sundays, feasts and solemnities show their name.</li>
+        <li data-n="3">The day: celebration, season, rank, cycles, liturgical colour, readings and reflection. <span class="ui">Share</span> sends it to WhatsApp or another app on a phone, or copies it on a computer.</li>
+      </ol>
+      <p>The dot on each day is its liturgical colour:</p>
+      <div class="swatches">
+        <span><i style="background:var(--lit-green)"></i>Green: Ordinary Time</span>
+        <span><i style="background:var(--lit-violet)"></i>Violet: Advent, Lent</span>
+        <span><i style="background:var(--lit-rose)"></i>Rose: Gaudete and Laetare Sundays</span>
+        <span><i style="background:var(--lit-white)"></i>White: Christmas, Easter, feasts of the Lord and Our Lady</span>
+        <span><i style="background:var(--lit-red)"></i>Red: Palm Sunday, Good Friday, Pentecost, martyrs</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:980px;align-items:start">
+        <figure class="shot" style="margin:0"><img src="media/pastoral-christmas.jpg" width="572" height="747" loading="lazy" decoding="async" alt="Christmas Day with its readings"><figcaption>Principal solemnities come with their readings already filled in.</figcaption></figure>
+        <figure class="shot" style="margin:0"><img src="media/liturgy-form.jpg" width="1344" height="1104" loading="lazy" decoding="async" alt="Form to edit a day's readings and reflection"><figcaption>The parish adds reading references, the full text if wanted, and a reflection.</figcaption></figure>
+      </div>
+      <h3>Add readings and a reflection</h3>
+      <ol class="steps">
+        <li>Select the day and choose <span class="ui">Edit readings &amp; reflection</span>.</li>
+        <li>Enter the references for the readings and psalm, paste the text if you wish, and write a reflection.</li>
+        <li>Select <span class="ui">Save</span>. A change made by a parish or diocese is saved for <b>your</b> unit and the units below it; the general calendar for other parishes is unchanged.</li>
+      </ol>
+      <div class="note"><b>Next year's calendar</b>The system administrator creates each new year's calendar with <span class="ui">Generate calendar</span> on this page, or the IT office runs <code>php artisan liturgy:generate 2027</code>.</div>
+    </section>
+
+    <section id="bookings">
+      <p class="eyebrow">Parish life</p>
+      <h2>Bookings with the priest's office</h2>
+      <div class="who"><span>Priest</span><span>Secretary</span><span>Administrator</span></div>
+      <p>The faithful request Mass intentions, baptisms, weddings, funerals, confession or counselling, blessings, anointing of the sick and certificates. The office answers them here.</p>
+      <figure class="shot"><img src="media/bookings-queue.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Booking requests waiting for approval"></figure>
+      <ol class="callouts">
+        <li data-n="1"><b>Requests</b> shows the number waiting. The office can also book for someone who calls in, on <span class="ui">Book a service</span>.</li>
+        <li data-n="2">Filter requests by status: pending, approved, rescheduled, completed, declined, cancelled.</li>
+        <li data-n="3"><span class="ui">Approve</span> or <span class="ui">Decline</span> a pending request. Approved ones offer <span class="ui">Mark done</span> and <span class="ui">Reschedule</span>.</li>
+      </ol>
+      <h3>Approve a request</h3>
+      <figure class="demo" id="demo-approve"><video controls preload="none" playsinline poster="media/demo-approve-booking-poster.jpg"><source src="media/demo-approve-booking.mp4" type="video/mp4"></video><figcaption><span class="badge-demo">Demo</span><span><b>Approve a Mass intention with a time, celebrant and note.</b> 15 seconds.</span></figcaption></figure>
+      <ol class="steps">
+        <li>Select <span class="ui">Approve</span> on the request.</li>
+        <li>Confirm the date and time, the celebrant, and write a note to the person if needed.</li>
+        <li>Select <span class="ui">Confirm</span>. The requester sees the decision, time and note under <b>My bookings</b> at their next sync.</li>
+        <li>After the service, choose <span class="ui">Mark done</span> and record any offering received.</li>
+      </ol>
+      <figure class="shot xnarrow"><img src="media/booking-approve.jpg" width="672" height="570" loading="lazy" decoding="async" alt="Approve booking dialog"></figure>
+      <h3>Services and time slots</h3>
+      <p>On <b>Services &amp; time slots</b>, the office decides what can be booked. For each service set the description, requirements (one per line, for example "Baptism certificate"), suggested offering, and the <b>minimum notice</b> in days. Holy Matrimony, for example, needs 90 days so that banns and counselling can be completed. Requests with less notice are refused automatically.</p>
+      <p>For services with <b>Faithful pick a time slot</b> ticked, such as confession or baptism, publish time slots with a capacity. People choose a slot, and a full slot cannot be booked twice.</p>
+      <figure class="shot"><img src="media/bookings-setup.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Services offered and time slots"></figure>
+    </section>
+
+    <section id="faithful">
+      <p class="eyebrow">Parish life</p>
+      <h2>For the faithful</h2>
+      <p>With a faithful account you see your church's announcements and events, today's readings, the progress of parish projects, and you can book services. It works on any phone, even with a weak connection.</p>
+      <div class="phones">
+        <figure><img src="media/m-home.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Faithful home screen on a phone"><figcaption>Home: today's liturgy, projects, your bookings, events and notices.</figcaption></figure>
+        <figure><img src="media/m-readings.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Readings on a phone"><figcaption>The day's readings and reflection.</figcaption></figure>
+        <figure><img src="media/m-menu.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Menu on a phone"><figcaption>The menu, behind ☰.</figcaption></figure>
+      </div>
+      <h3>Book a Mass intention or a sacrament</h3>
+      <figure class="demo phone" id="demo-book"><video controls preload="none" playsinline poster="media/demo-book-service-poster.jpg"><source src="media/demo-book-service.mp4" type="video/mp4"></video><figcaption><span class="badge-demo">Demo</span><span><b>Book a Mass intention.</b> 16 seconds.</span></figcaption></figure>
+      <ol class="steps">
+        <li>Open <span class="ui">Bookings</span> and choose a service. Each card shows how far ahead to book and the suggested offering.</li>
+        <li>Read the requirements, then pick a date and time, or a time slot if the service uses them.</li>
+        <li>Write the intention or details, check your name and phone, and select <span class="ui">Send request</span>. Without a connection, the request is sent automatically when you are next online.</li>
+        <li>Follow it under <b>My bookings</b>. You can cancel while it is still pending.</li>
+      </ol>
+      <div class="phones">
+        <figure><img src="media/m-services.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="Choosing a service"><figcaption>Choose a service.</figcaption></figure>
+        <figure><img src="media/m-booking-form.jpg" width="716" height="1084" loading="lazy" decoding="async" alt="Booking form"><figcaption>Fill in the request.</figcaption></figure>
+        <figure><img src="media/m-my-bookings.jpg" width="780" height="1688" loading="lazy" decoding="async" alt="My bookings list"><figcaption>Follow its status.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="users">
+      <p class="eyebrow">Running the system</p>
+      <h2>Users and roles</h2>
+      <div class="who"><span>Administrators</span></div>
+      <p>Administrators give staff their accounts and roles. A role applies to the chosen unit and everything below it. This page needs a connection, because accounts are kept on the server.</p>
+      <figure class="shot"><img src="media/users.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Users and roles list"></figure>
+      <h3>Add a staff member</h3>
+      <ol class="steps">
+        <li>Open <span class="ui">Users &amp; Roles</span> and select <span class="ui">+ New user</span>.</li>
+        <li>Enter their name, email and phone (either can be used to sign in) and a temporary password.</li>
+        <li>Choose the <b>unit</b> and the <b>role</b>. For example, Secretary at Holy Family Cathedral Parish gives them the parish and all its outstations.</li>
+        <li>If they are a church member, choose them under <b>Linked church member</b>. This is what gives a group or SCC moderator, secretary or treasurer access to their group.</li>
+        <li>Select <span class="ui">Create user</span> and give them the password in person or by phone.</li>
+      </ol>
+      <figure class="shot narrow"><img src="media/user-form.jpg" width="1008" height="618" loading="lazy" decoding="async" alt="New user form"></figure>
+      <p><span class="ui">+ Role</span> adds another role, for example a priest who also serves an outstation in another parish. The <b>✕</b> on a role removes it, and their devices drop what they may no longer see at the next sync. <span class="ui">Reset password</span> sets a new temporary password and signs them out of every device.</p>
+      <div class="note"><b>Faithful accounts</b>Parishioners create their own accounts with <span class="ui">Register</span> on the sign-in screen. Their account is linked to their member record automatically.</div>
+    </section>
+
+    <section id="offline">
+      <p class="eyebrow">Running the system</p>
+      <h2>Working offline and syncing</h2>
+      <p>Everything you can see is stored on your device, and everything you change is saved there first. When a connection is available, the app uploads your changes and downloads other people's. You do not need to do anything; just keep working.</p>
+      <figure class="demo" id="demo-offline"><video controls preload="none" playsinline poster="media/demo-offline-sync-poster.jpg"><source src="media/demo-offline-sync.mp4" type="video/mp4"></video><figcaption><span class="badge-demo">Demo</span><span><b>The connection drops, a collection is recorded, and it uploads by itself on reconnecting.</b> 19 seconds.</span></figcaption></figure>
+      <h3>The sync status chip</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Chip</th><th>What it means</th></tr></thead>
+        <tbody>
+          <tr><td><span class="chip ok">Synced</span></td><td>Everything on this device is uploaded and up to date.</td></tr>
+          <tr><td><span class="chip up">3 to upload</span></td><td>Changes are saved on this device and waiting to upload. Upload happens within seconds when online.</td></tr>
+          <tr><td><span class="chip off">Offline · 3 to upload</span></td><td>No connection. Keep working; changes upload when the connection returns.</td></tr>
+          <tr><td><span class="chip run">Syncing…</span></td><td>Uploading and downloading now. The first download after signing in shows its progress.</td></tr>
+          <tr><td><span class="chip att">1 need attention</span></td><td>The server refused a change, or someone else changed the same money entry. Open <span class="ui">Sync &amp; Settings</span>.</td></tr>
+        </tbody>
+      </table></div>
+      <p>The app syncs when it starts, when the connection returns, when you come back to it, a few seconds after each change, and every two minutes. Tap the chip to sync immediately.</p>
+      <figure class="shot"><img src="media/offline-transactions.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Offline with two changes waiting, marked Not synced"></figure>
+      <ol class="callouts">
+        <li data-n="1">Offline, with two changes waiting to upload.</li>
+        <li data-n="2">Records you changed show <b>Not synced</b> until they are uploaded, or <b>Sync error</b> if the server refused them.</li>
+      </ol>
+      <h3>Sync &amp; Settings</h3>
+      <figure class="shot"><img src="media/offline-outbox.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="Sync and settings page listing changes waiting to upload"></figure>
+      <ol class="callouts">
+        <li data-n="1"><b>Changes waiting to upload</b>, oldest first. A change the server refused shows the reason, for example "This time slot is fully booked". Choose <span class="ui">Retry</span> after fixing the record, or <span class="ui">Discard my change</span> to go back to the server's version.</li>
+      </ol>
+      <p>The <b>This device</b> panel shows when the device last synced and how much it holds. <span class="ui">Re-download all</span> refreshes everything from the server and keeps your unsent changes. <span class="ui">Reset device</span> removes all data from the device, including unsent changes, and signs you out; use it before giving a device to someone else.</p>
+
+      <h3 id="conflicts">Conflicts</h3>
+      <p>Two people can change the same record while one of them is offline. For most records both changes are kept: if you changed a member's phone and someone else changed her occupation, she ends up with both. If you both changed the <b>same</b> field, the change that reaches the server last wins.</p>
+      <p><b>Money is handled more carefully.</b> If someone changed a transaction, pledge or contribution after you last synced, your change is not applied. The other version is kept, and the difference is listed under <b>Conflicts to review</b>: check it with your colleague and enter your change again if it is still needed.</p>
+      <figure class="shot"><img src="media/conflict.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="A conflict on a payroll entry, showing both values"></figure>
+      <ol class="callouts">
+        <li data-n="1">The chip turns red when something needs your attention.</li>
+        <li data-n="2">Each conflict shows your value and the server value that was kept. <span class="ui">Dismiss</span> once dealt with.</li>
+      </ol>
+      <div class="warn"><b>Sharing a device</b>When a different person signs in on a device, the previous person's data is removed from it, including changes that were not uploaded. Make sure the chip shows <span class="chip ok">Synced</span> before handing a device over.</div>
+    </section>
+
+    <section id="faq">
+      <p class="eyebrow">Running the system</p>
+      <h2>Troubleshooting</h2>
+      <details class="faq"><summary>A menu item or button I need is missing</summary><p>Your role does not include that action at the unit you are viewing. Check the <b>Viewing</b> box first: a parish secretary sees no edit buttons while viewing the whole diocese. Otherwise ask your administrator for the right role (see <a href="#who-can">Who can do what</a>).</p></details>
+      <details class="faq"><summary>A new member shows "Number assigned on sync"</summary><p>Member numbers, receipt numbers and booking references are issued by the server so they never clash between devices. They appear at the next sync.</p></details>
+      <details class="faq"><summary>A record shows "Sync error"</summary><p>The server refused the change. Open <span class="ui">Sync &amp; Settings</span>, read the reason under <b>Changes waiting to upload</b>, fix the record and choose <span class="ui">Retry</span>, or choose <span class="ui">Discard my change</span>.</p></details>
+      <details class="faq"><summary>I changed a transaction and my change disappeared</summary><p>Someone else changed it first. Look under <b>Conflicts to review</b> on <span class="ui">Sync &amp; Settings</span>, which shows both values.</p></details>
+      <details class="faq"><summary>The chip has said "Offline" for a long time but I have internet</summary><p>Tap the chip to try again. If it stays offline, the church's server may be unreachable; your work is safe on the device. In the phone or desktop app, check <span class="ui">Server settings</span> on the sign-in screen.</p></details>
+      <details class="faq"><summary>A contribution does not appear in the books</summary><p>It is posted when it syncs, and only if the campaign has a receiving account. Gifts in kind are never posted as money. Edit the campaign to set its account.</p></details>
+      <details class="faq"><summary>The project's % complete did not change when I marked a milestone done</summary><p>Progress is recalculated on the server, so it updates once the change syncs. Check that the milestones have weights.</p></details>
+      <details class="faq"><summary>A booking request was refused</summary><p>The time slot was full or the service needs more notice than you gave. The reason is shown on <span class="ui">Sync &amp; Settings</span>. Choose another date or slot.</p></details>
+      <details class="faq"><summary>I forgot my password</summary><p>Ask your parish or diocese administrator to use <span class="ui">Reset password</span> on <span class="ui">Users &amp; Roles</span>. Changes on your device that were not uploaded are kept and upload after you sign in again.</p></details>
+      <details class="faq"><summary>Can I use Ecclesia on more than one device?</summary><p>Yes. Each device keeps its own copy and syncs with the server, so you can record a collection on your phone at an outstation and see it on the parish office computer later the same day.</p></details>
+    </section>
+
+    <section id="glossary">
+      <p class="eyebrow">Running the system</p>
+      <h2>Glossary</h2>
+      <dl class="gloss">
+        <dt>Unit</dt><dd>Any level of the church structure: a diocese, deanery, parish, or church/outstation.</dd>
+        <dt>Viewing</dt><dd>The unit you are working in. Lists and totals include it and everything below it.</dd>
+        <dt>Outstation</dt><dd>A church served from a parish, without its own resident priest.</dd>
+        <dt>SCC (Jumuiya)</dt><dd>Small Christian Community: neighbouring families who pray and serve together, belonging to a church.</dd>
+        <dt>Office holder</dt><dd>A member serving as moderator, chairperson, vice moderator, secretary or treasurer of a group or SCC.</dd>
+        <dt>Books</dt><dd>The accounts and entries of one unit, group, SCC or project, kept separately from all others.</dd>
+        <dt>Transfer</dt><dd>Money moved between two accounts. Not counted as income or expense.</dd>
+        <dt>Void</dt><dd>Cancelling an entry while keeping it on record for audit.</dd>
+        <dt>Campaign</dt><dd>A cause people give to, such as a harambee, appeal, tithe or thanksgiving.</dd>
+        <dt>Harambee</dt><dd>A community fundraising effort, often for a building project.</dd>
+        <dt>Pledge</dt><dd>A promise to give an amount to a campaign, paid through one or more contributions.</dd>
+        <dt>Milestone weight</dt><dd>How much of a project's work a milestone represents; used to work out % complete.</dd>
+        <dt>Sunday cycle (A, B, C)</dt><dd>The three-year cycle of Sunday readings. The year changes on the First Sunday of Advent.</dd>
+        <dt>Weekday cycle (I, II)</dt><dd>The two-year cycle of weekday first readings: I in odd years, II in even years.</dd>
+        <dt>Sync</dt><dd>Uploading this device's changes and downloading everyone else's.</dd>
+        <dt>Conflict</dt><dd>A money entry changed by two people at once; the other person's version is kept for you to review.</dd>
+      </dl>
+      <footer class="end">Ecclesia church management · User guide 1.0. Screens show the demonstration diocese; names and figures are examples. Inside the app, the <span class="ui">?</span> button in the top bar opens the section for the screen you are on.</footer>
+    </section>
+  </main>
+</div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+  <button type="button" id="lb-close">Close</button>
+  <img id="lb-img" alt="">
+  <p id="lb-cap"></p>
+</dialog>
+
+<script>
+(() => {
+  const doc = document.getElementById('doc')
+  const toc = document.getElementById('toc')
+  const tocToggle = document.getElementById('toc-toggle')
+  const links = [...toc.querySelectorAll('a')]
+
+  // Contents drawer on narrow screens
+  tocToggle.addEventListener('click', () => {
+    const open = toc.classList.toggle('open')
+    tocToggle.setAttribute('aria-expanded', String(open))
+  })
+  toc.addEventListener('click', (e) => { if (e.target.closest('a')) { toc.classList.remove('open'); tocToggle.setAttribute('aria-expanded', 'false') } })
+
+  // Highlight the section being read
+  const sections = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean)
+  const mark = (id) => links.forEach((a) => a.classList.toggle('current', a.getAttribute('href') === '#' + id))
+  const io = new IntersectionObserver((entries) => {
+    const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]
+    if (visible) mark(visible.target.id)
+  }, { rootMargin: '-80px 0px -65% 0px' })
+  sections.forEach((s) => io.observe(s))
+
+  // Search: section and sub-heading titles plus their text
+  const entries = []
+  doc.querySelectorAll('section').forEach((sec) => {
+    const title = sec.querySelector('h1, h2')?.textContent.trim() || ''
+    let current = { id: sec.id, title, sub: '', text: '' }
+    entries.push(current)
+    sec.querySelectorAll('h3, p, li, td, summary, dd, dt, figcaption').forEach((el) => {
+      if (el.tagName === 'H3') {
+        current = { id: el.id || sec.id, title, sub: el.textContent.trim(), text: '', anchor: el }
+        entries.push(current)
+      } else current.text += ' ' + el.textContent.replace(/\s+/g, ' ')
+    })
+  })
+  const q = document.getElementById('q')
+  const results = document.getElementById('results')
+  let active = -1
+  const render = () => {
+    const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean)
+    results.replaceChildren()
+    active = -1
+    if (!terms.length) { results.hidden = true; return }
+    const hits = entries.map((e) => {
+      const hay = (e.title + ' ' + e.sub + ' ' + e.text).toLowerCase()
+      if (!terms.every((t) => hay.includes(t))) return null
+      const score = terms.reduce((s, t) => s + ((e.title + ' ' + e.sub).toLowerCase().includes(t) ? 5 : 1), 0)
+      const i = e.text.toLowerCase().indexOf(terms[0])
+      const snippet = i >= 0 ? (i > 30 ? '…' : '') + e.text.slice(Math.max(0, i - 30), i + 90).trim() + '…' : e.text.slice(0, 110)
+      return { e, score, snippet }
+    }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 8)
+    if (!hits.length) {
+      const none = document.createElement('div')
+      none.className = 'none'
+      none.textContent = 'No matches. Try another word, such as "receipt" or "slot".'
+      results.append(none)
+    }
+    hits.forEach(({ e, snippet }) => {
+      const a = document.createElement('a')
+      a.href = '#' + e.id
+      const b = document.createElement('b')
+      b.textContent = e.sub ? `${e.title} › ${e.sub}` : e.title
+      const s = document.createElement('span')
+      s.textContent = snippet
+      a.append(b, s)
+      a.addEventListener('click', (ev) => {
+        if (e.anchor && !e.anchor.id) { ev.preventDefault(); e.anchor.scrollIntoView({ block: 'start' }) }
+        results.hidden = true
+      })
+      results.append(a)
+    })
+    results.hidden = false
+  }
+  q.addEventListener('input', render)
+  q.addEventListener('keydown', (e) => {
+    const items = [...results.querySelectorAll('a')]
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      active = (active + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
+      items.forEach((it, i) => it.classList.toggle('active', i === active))
+    } else if (e.key === 'Enter' && items[Math.max(0, active)]) {
+      items[Math.max(0, active)].click()
+      location.hash = items[Math.max(0, active)].getAttribute('href')
+    } else if (e.key === 'Escape') { results.hidden = true; q.blur() }
+  })
+  document.addEventListener('click', (e) => { if (!e.target.closest('.search')) results.hidden = true })
+  document.addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== q) { e.preventDefault(); q.focus() } })
+
+  // Click a screenshot to see it full size
+  const lb = document.getElementById('lightbox')
+  const lbImg = document.getElementById('lb-img')
+  const lbCap = document.getElementById('lb-cap')
+  doc.addEventListener('click', (e) => {
+    const img = e.target.closest('figure.shot img, .phones img')
+    if (!img || typeof lb.showModal !== 'function') return
+    lbImg.src = img.currentSrc || img.src
+    lbImg.alt = img.alt
+    lbCap.textContent = img.closest('figure').querySelector('figcaption')?.textContent || img.alt
+    lb.showModal()
+  })
+  document.getElementById('lb-close').addEventListener('click', () => lb.close())
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.close() })
+
+  // Only one demonstration plays at a time
+  document.querySelectorAll('video').forEach((v) => v.addEventListener('play', () => {
+    document.querySelectorAll('video').forEach((o) => { if (o !== v) o.pause() })
+  }))
+})()
+</script>
+
+</body>
+</html>

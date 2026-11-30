@@ -48,7 +48,8 @@ const demo = [['admin', 'System admin'], ['diocese', 'Diocese admin'], ['priest'
         <button class="btn-primary w-full" :disabled="busy">{{ busy ? 'Signing in…' : 'Sign in' }}</button>
         <div class="flex justify-between text-sm">
           <RouterLink to="/register" class="text-brand-700 hover:underline">New member? Register</RouterLink>
-          <button type="button" class="text-slate-500 hover:underline" @click="showServer = !showServer">Server settings</button>
+          <span class="flex gap-3"><RouterLink to="/guide" class="text-slate-500 hover:underline">User guide</RouterLink>
+          <button type="button" class="text-slate-500 hover:underline" @click="showServer = !showServer">Server settings</button></span>
         </div>
         <div v-if="showServer" class="rounded-lg bg-slate-50 p-3">
           <label class="label">API server URL</label>

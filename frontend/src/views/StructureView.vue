@@ -44,7 +44,7 @@ function expandAll() { expanded.value = new Set(org.descendants(org.scope?.id).m
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div><h1 class="page-title">Church Structure</h1><p class="text-sm text-slate-500">{{ Object.values(org.levels).join(' › ') }}</p></div>
       <div class="flex gap-2"><button class="btn-secondary" @click="expandAll">Expand all</button>
-        <button v-if="auth.canWrite('org_units', org.scope?.id) || auth.isSuperAdmin" class="btn-primary" @click="modal = { record: null, fixed: {} }">+ Add unit</button></div>
+        <button v-if="auth.canWrite('org_units', org.scope?.id) || auth.isSuperAdmin" class="btn-primary" @click="modal = { record: { parent_id: org.scope?.id, is_active: true }, fixed: {}, title: `Add unit under ${org.scope?.name}` }">+ Add unit</button></div>
     </div>
     <div class="card overflow-x-auto">
       <table class="table-base">

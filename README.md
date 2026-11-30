@@ -17,9 +17,33 @@ the device and synchronised when the connection returns.
 | 8 | Announcements, activities & events | *Announcements & Events* (feed, month calendar, recurring events) |
 | 9 | Pastoral: liturgical calendar & readings | *Pastoral & Readings*: computed Roman calendar, readings, reflections |
 | 10 | Booking services from the priest's office | *Bookings*: faithful self-service, time slots, office approval workflow |
+| — | Staff accounts | *Users & Roles*: create users, assign roles per unit, link to member records, reset passwords |
 
 See **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)** for the design: data model,
 permissions, sync protocol and conflict handling.
+
+## User guide
+
+An illustrated user guide (annotated screenshots and six short video demonstrations)
+ships with the app:
+
+- **In the app:** *Help & User Guide* in the menu, or the **?** button in the top bar, which
+  opens the section for the current screen. It works offline; screenshots and videos are
+  cached the first time they are viewed.
+- **Before signing in:** *User guide* on the sign-in screen.
+- **On the web:** `https://your-server/help`, no account needed.
+
+The source is `frontend/help-src/guide.html` and the media are in `frontend/public/help/media`.
+To refresh them after UI changes, reseed the demo data, serve the app, and run:
+
+```bash
+cd frontend
+npm run build:laravel     # also runs help:build
+npm run help:capture      # screenshots (scripts/capture-guide.cjs) + videos (scripts/record-demos.cjs)
+npm run help:build        # re-size images into public/help/index.html
+```
+
+The capture scripts need Playwright with Chromium and ffmpeg.
 
 ## Repository layout
 

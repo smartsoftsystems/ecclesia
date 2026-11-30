@@ -37,8 +37,15 @@ export default defineConfig(({ mode }) => {
         workbox: {
           // The app shell is precached; data lives in IndexedDB, so API calls are never cached here.
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+          // The guide's screenshots and videos are large: cache each one the first time it is viewed.
+          globIgnores: ['help/media/**'],
           navigateFallback: `${base}index.html`,
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /\/help\//],
+          runtimeCaching: [{
+            urlPattern: ({ url }) => url.pathname.includes('/help/media/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'help-media', expiration: { maxEntries: 120 }, rangeRequests: true },
+          }],
         },
       }),
     ],

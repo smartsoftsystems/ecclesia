@@ -42,9 +42,11 @@ class OrgUnitController extends Controller
 
     public function users(Request $request)
     {
-        $units = $request->user()->access()->unitsWith('structure.write');
+        $units = $request->user()->access()->unitsWith('users.manage');
+        $term = $request->query('q');
 
         return User::whereHas('roleAssignments', fn ($q) => $q->whereIn('unit_id', $units))
+            ->when($term, fn ($q) => $q->where(fn ($w) => $w->where('name', 'like', "%$term%")->orWhere('email', 'like', "%$term%")->orWhere('phone', 'like', "%$term%")))
             ->with(['roleAssignments.unit:id,name,level'])->orderBy('name')->paginate(50);
     }
 
@@ -75,6 +77,33 @@ class OrgUnitController extends Controller
         $this->authorizeAssign($request, $data['unit_id']);
 
         return RoleAssignment::firstOrCreate(['user_id' => $user->id] + $data);
+    }
+
+    /** An administrator of any of the user's units sets a new password and signs them out everywhere. */
+    public function resetPassword(Request $request, User $user)
+    {
+        $data = $request->validate(['password' => 'required|string|min:8']);
+        $units = $user->roleAssignments()->pluck('unit_id');
+        abort_if($units->isEmpty() && ! $request->user()->is_super_admin, 403);
+        foreach ($units as $unitId) {
+            $this->authorizeAssign($request, $unitId);
+        }
+        $user->update(['password' => $data['password']]);
+        $user->tokens()->delete();
+
+        return response()->noContent();
+    }
+
+    /** Link a user to their church-member record (gives group/SCC office holders their rights). */
+    public function linkMember(Request $request, User $user)
+    {
+        $data = $request->validate(['member_id' => 'nullable|uuid|exists:members,id']);
+        foreach ($user->roleAssignments()->pluck('unit_id') as $unitId) {
+            $this->authorizeAssign($request, $unitId);
+        }
+        $user->update($data);
+
+        return $user->fresh();
     }
 
     public function revokeRole(Request $request, RoleAssignment $assignment)

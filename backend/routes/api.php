@@ -31,6 +31,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('users', [OrgUnitController::class, 'storeUser']);
     Route::post('users/{user}/roles', [OrgUnitController::class, 'assignRole']);
     Route::delete('roles/{assignment}', [OrgUnitController::class, 'revokeRole']);
+    Route::put('users/{user}/password', [OrgUnitController::class, 'resetPassword']);
+    Route::put('users/{user}/member', [OrgUnitController::class, 'linkMember']);
 
     // Reports (bird's-eye views)
     Route::get('reports/dashboard', [ReportController::class, 'dashboard']);

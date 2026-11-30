@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Route;
 // no web server mistakes /app/ for a static directory index.
 Route::get('/', fn () => redirect('/app/index.html')); // SPA router normalises this to /app/
 
+// Public user guide (also available inside the app under Help).
+Route::get('/help', fn () => redirect('/app/help/index.html'));
+
 Route::get('/app/{any?}', function () {
     $index = public_path('app/spa.html');
     abort_unless(is_file($index), 404, 'Frontend not built. Run `npm run build:laravel` in /frontend.');
