@@ -28,7 +28,7 @@ return new class extends Migration
             $t->unsignedTinyInteger('level');
             $t->string('name');
             $t->string('code')->nullable();
-            $t->string('path', 1024)->index(); // materialized path "/root/child/self/"
+            $t->string('path', 768)->index(); // materialized path "/root/child/self/"
             $t->string('patron_saint')->nullable();
             $t->string('address')->nullable();
             $t->string('phone')->nullable();
